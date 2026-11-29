@@ -56,6 +56,26 @@ html{scroll-padding-top:84px}
 .demo::after{content:'';position:absolute;width:220px;height:90px;left:-60px;bottom:-24px;background:var(--k);border-radius:20px;transform:skewX(-24deg) rotate(-8deg);opacity:.08}
 .demo.paused *{animation-play-state:paused!important}
 
+/* ── Goals Image Showcase ────────────────────────────────── */
+.goal-vis-wrap{position:relative;width:100%}
+.goal-vis-slot{position:relative;width:100%;aspect-ratio:16/11;border-radius:28px;overflow:hidden;background:#0A0C0B;border:1px solid var(--border);box-shadow:0 24px 60px rgba(10,12,11,.12);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.goal-vis-slot:hover{transform:translateY(-4px);box-shadow:0 32px 70px rgba(10,12,11,.18)}
+.goal-vis-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.goal-vis-slot:hover img{transform:scale(1.04)}
+.goal-vis-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,11,.04) 40%,rgba(10,12,11,.82) 100%);display:flex;justify-content:space-between;align-items:flex-end;padding:24px 28px;z-index:2;pointer-events:none}
+.goal-vis-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(10,12,11,.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);padding:8px 16px;border-radius:99px;color:#fff;font-size:.82rem}
+.goal-vis-badge strong{font-weight:700;color:#fff}
+.goal-vis-badge span{color:rgba(255,255,255,.75)}
+.gvb-dot{width:8px;height:8px;border-radius:50%;background:var(--o);box-shadow:0 0 0 3px rgba(246,102,15,.35);animation:pulse-orange 2s infinite}
+@keyframes pulse-orange{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.15)}}
+.goal-vis-metric{background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.4);padding:8px 16px;border-radius:16px;text-align:right;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.goal-vis-metric b{display:block;font-family:var(--ff-head);font-size:1.25rem;line-height:1;color:var(--o2)}
+.goal-vis-metric small{display:block;font-size:.68rem;font-weight:700;color:var(--k);text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
+@media(max-width:560px){
+  .goal-vis-overlay{padding:14px 16px;flex-direction:column;align-items:flex-start;gap:8px}
+  .goal-vis-metric{align-self:flex-end}
+}
+
 /* ── Rich Lead Generation Dashboard UI ───────────────────── */
 .demo.demo-leads{aspect-ratio:auto;min-height:410px;padding:20px}
 .leads-dashboard{position:relative;z-index:1;background:#fff;border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--sh-lg)}

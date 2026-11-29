@@ -29,6 +29,10 @@ gradient instead, so you can add images one by one — nothing breaks.
 | `results/omniflow.jpg` | 1400 × 1000 | landscape | Fintech / payments visual or client portrait (dark shade is added) |
 | `results/medpulse.jpg` | 1400 × 1000 | landscape | Healthcare app in use |
 | `results/nexus.jpg` | 1400 × 1000 | landscape | Logistics / airport / cargo |
+| `goals/leads.jpg` | 1200 × 800 | 3:2 | Lead acquisition / analytics / CRM conversion dashboard |
+| `goals/sales.jpg` | 1200 × 800 | 3:2 | E-commerce storefront / checkout flow / sales revenue |
+| `goals/brand.jpg` | 1200 × 800 | 3:2 | Brand design system / modern digital platform experience |
+| `goals/mobile.jpg` | 1200 × 800 | 3:2 | Native iOS and Android mobile app interface |
 | `cta/cta-bg.jpg` | 2000 × 900 | wide | Dark, calm office or city-night background (used on every page's big CTA, heavy dark overlay) |
 
 ## Services page
