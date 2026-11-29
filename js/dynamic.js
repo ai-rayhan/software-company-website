@@ -29,7 +29,7 @@
     roles.innerHTML = rows.length ? rows.map(function (r) {
       var meta = [r.department, r.location, r.type].filter(Boolean).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('');
       return '<div class="role"><div><h4>' + esc(r.title) + '</h4><p>' + esc(r.description) + '</p><div class="meta">' + meta + '</div></div>' +
-        '<a class="btn btn-dark" href="contact.html?service=careers&role=' + encodeURIComponent(r.title) + '">Apply now <i data-lucide="arrow-right" style="width:16px;height:16px"></i></a></div>';
+        '<a class="btn btn-dark" href="contact?service=careers&role=' + encodeURIComponent(r.title) + '">Apply now <i data-lucide="arrow-right" style="width:16px;height:16px"></i></a></div>';
     }).join('') : '<div class="role"><div><h4>No open roles right now</h4><p>We are not hiring for a specific position at the moment, but we always like to hear from talented people.</p></div></div>';
     roles.classList.add('visible'); done(roles);
   }).catch(function () {});

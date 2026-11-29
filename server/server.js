@@ -347,9 +347,17 @@ const root = fs.existsSync(path.join(__dirname, '../public_html'))
 const PUBLIC = ['assets', 'css', 'js'];
 PUBLIC.forEach((d) => app.use('/' + d, express.static(path.join(root, d), { maxAge: IS_PROD ? '7d' : 0 })));
 app.get('/', (_req, res) => res.sendFile(path.join(root, 'index.html')));
+app.get(['/index.html', '/index'], (_req, res) => res.redirect(301, '/'));
 app.get(['/pricing', '/pricing.html'], (_req, res) => res.redirect(301, '/contact'));
+app.get(['/privacy', '/privacy.html'], (_req, res) => res.sendFile(path.join(root, 'privacy-policy.html')));
+app.get(['/terms', '/terms.html'], (_req, res) => res.sendFile(path.join(root, 'terms-of-service.html')));
+
 app.get('/:page', (req, res, next) => {
-  const p = req.params.page.replace(/\.html$/, '');
+  const p = req.params.page;
+  if (p.endsWith('.html')) {
+    const clean = p.replace(/\.html$/, '');
+    return res.redirect(301, '/' + clean);
+  }
   if (!/^[a-z0-9-]+$/i.test(p)) return next();
   res.sendFile(path.join(root, p + '.html'), (err) => err && next());
 });
